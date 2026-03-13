@@ -12,9 +12,13 @@ def test_ollama_generation():
     query = "Comment mettre un pansement ?"
     
     try:
-        response = generate_response(query, mock_retriever)
+        result = generate_response(query, mock_retriever)
+        answer = result["answer"]
+        metrics = result["metrics"]
         print("\nRéponse générée :")
-        print(response)
+        print(answer)
+        if metrics:
+            print(f"\nStats: {metrics}")
         print("\n✅ Test terminé.")
     except Exception as e:
         print(f"\n❌ Erreur pendant le test : {e}")

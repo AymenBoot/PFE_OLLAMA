@@ -27,8 +27,20 @@ def main():
             
         # 3. Generation RAG
         try:
-            answer = generate_response(user_input, retriever)
+            result = generate_response(user_input, retriever)
+            answer = result["answer"]
+            metrics = result["metrics"]
+            
             print(f"\nAssistant : {answer}")
+            
+            if metrics:
+                print(f"\n--- Statistiques de performance ---")
+                print(f"Temps de recherche (Retrieval): {metrics['retrieval_time']}s")
+                print(f"Temps de génération (Ollama): {metrics['generation_time']}s")
+                print(f"Temps total: {metrics['total_time']}s")
+                print(f"Débit de génération: {metrics['words_per_second']} mots/s")
+                print(f"-----------------------------------")
+                
             print(get_medical_disclaimer())
         except Exception as e:
             print(f"Erreur : {e}")

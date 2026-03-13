@@ -51,15 +51,14 @@ def generate_response(query, retriever):
         word_count = len(answer.split())
         words_per_second = word_count / generation_time if generation_time > 0 else 0
 
-        # Affichage des performances dans la console
-        print(f"\n--- Statistiques de performance ---")
-        print(f"Temps de recherche (Retrieval): {retrieval_time:.2f}s")
-        print(f"Temps de génération (Ollama): {generation_time:.2f}s")
-        print(f"Temps total: {total_time:.2f}s")
-        print(f"Débit de génération: {words_per_second:.2f} mots/s")
-        print(f"-----------------------------------\n")
+        metrics = {
+            "retrieval_time": round(retrieval_time, 2),
+            "generation_time": round(generation_time, 2),
+            "total_time": round(total_time, 2),
+            "words_per_second": round(words_per_second, 2)
+        }
         
-        return answer
+        return {"answer": answer, "metrics": metrics}
 
     except Exception as e:
-        return f"Erreur lors de la génération de la réponse avec Ollama : {str(e)}"
+        return {"answer": f"Erreur lors de la génération de la réponse avec Ollama : {str(e)}", "metrics": None}
